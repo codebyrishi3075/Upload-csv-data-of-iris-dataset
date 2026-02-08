@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header Section -->
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <h1 class="display-5 fw-bold mb-2">
+                <i class="bi bi-table"></i> Iris Flower Data
+            </h1>
+            <p class="text-muted fs-5">Browse and filter the Iris flower dataset with advanced pagination</p>
+        </div>
+        <div class="col-lg-4 d-flex align-items-center justify-content-end">
+            <a href="{% url 'upload_csv' %}" class="btn btn-primary">
+                <i class="bi bi-cloud-upload"></i> Upload More Data
+            </a>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <form method="get" class="row align-items-end g-3">
+                <div class="col-md-6">
+                    <label for="species-filter" class="form-label fw-bold">
+                        <i class="bi bi-funnel"></i> Filter by Species
+                    </label>
+                    <select id="species-filter" name="species" class="form-select" onchange="this.form.submit()">
+                        <option value="">🌸 All Species</option>
+                        {% for species in species_list %}
+                            <option value="{{ species }}" 
+                                {% if species == selected_species %}selected{% endif %}>
+                                {{ species|title }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    {% if selected_species %}
+                        <p class="text-muted">
+                            <i class="bi bi-info-circle"></i> 
+                            Showing data for: <strong>{{ selected_species|title }}</strong>
+                        </p>
+                    {% else %}
+                        <p class="text-muted">
+                            <i class="bi bi-info-circle"></i> 
+                            Showing all species
+                        </p>
+                    {% endif %}
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Data Table Section -->
+    <div class="card shadow-md mb-4">
+        <div class="card-header">
+            <h5 class="card-title mb-0">
+                <i class="bi bi-spreadsheet"></i> Dataset Records
+                <span class="badge bg-info ms-2">{{ page_obj.paginator.count }} Total</span>
+            </h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th><i class="bi bi-hash"></i> ID</th>
+                        <th><i class="bi bi-flower1"></i> Sepal Length</th>
+                        <th><i class="bi bi-flower1"></i> Sepal Width</th>
+                        <th><i class="bi bi-flower2"></i> Petal Length</th>
+                        <th><i class="bi bi-flower2"></i> Petal Width</th>
+                        <th><i class="bi bi-bookmark"></i> Species</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in page_obj %}
+                    <tr>
+                        <td><span class="badge bg-secondary">{{ row.id }}</span></td>
+                        <td>{{ row.sepal_length }}</td>
+                        <td>{{ row.sepal_width }}</td>
+                        <td>{{ row.petal_length }}</td>
+                        <td>{{ row.petal_width }}</td>
+                        <td>
+                            <span class="badge 
+                                {% if row.species == 'setosa' %}bg-success
+                                {% elif row.species == 'versicolor' %}bg-info
+                                {% elif row.species == 'virginica' %}bg-warning
+                                {% else %}bg-secondary{% endif %}">
+                                {{ row.species|title }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center py-5">
+                            <i class="bi bi-inbox" style="font-size: 2rem; color: #ccc;"></i>
+                            <p class="text-muted mt-3">No data found</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Pagination Section -->
+    <div class="d-flex justify-content-between align-items-center mt-4">
+        <div class="text-muted">
+            <i class="bi bi-info-circle"></i>
+            Showing page <strong>{{ page_obj.number }}</strong> of <strong>{{ page_obj.paginator.num_pages }}</strong>
+            ({{ page_obj.paginator.count }} total records)
+        </div>
+    </div>
+
+    <!-- Pagination Controls -->
+    <nav aria-label="Page navigation" class="d-flex justify-content-center mt-5 mb-5">
+        <ul class="pagination">
+            <!-- First Page -->
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page=1{% if selected_species %}&species={{ selected_species }}{% endif %}" title="Go to first page">
+                        <i class="bi bi-chevron-double-left"></i>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if selected_species %}&species={{ selected_species }}{% endif %}" title="Go to previous page">
+                        <i class="bi bi-chevron-left"></i> Previous
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">
+                        <i class="bi bi-chevron-double-left"></i>
+                    </span>
+                </li>
+                <li class="page-item disabled">
+                    <span class="page-link">
+                        <i class="bi bi-chevron-left"></i> Previous
+                    </span>
+                </li>
+            {% endif %}
+
+            <!-- Page Numbers -->
+            <li class="page-item active">
+                <span class="page-link">
+                    {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+                </span>
+            </li>
+
+            <!-- Next and Last Page -->
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if selected_species %}&species={{ selected_species }}{% endif %}" title="Go to next page">
+                        Next <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% if selected_species %}&species={{ selected_species }}{% endif %}" title="Go to last page">
+                        <i class="bi bi-chevron-double-right"></i>
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">
+                        Next <i class="bi bi-chevron-right"></i>
+                    </span>
+                </li>
+                <li class="page-item disabled">
+                    <span class="page-link">
+                        <i class="bi bi-chevron-double-right"></i>
+                    </span>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <!-- Statistics Card -->
+    <div class="card shadow-sm mt-5">
+        <div class="card-header">
+            <h6 class="card-title mb-0">
+                <i class="bi bi-graph-up"></i> Dataset Statistics
+            </h6>
+        </div>
+        <div class="card-body">
+            <div class="row text-center">
+                <div class="col-md-3 mb-3">
+                    <h4 class="text-primary fw-bold">{{ page_obj.paginator.count }}</h4>
+                    <p class="text-muted small">Total Records</p>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <h4 class="text-info fw-bold">{{ species_list|length }}</h4>
+                    <p class="text-muted small">Species</p>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <h4 class="text-success fw-bold">{{ page_obj.paginator.num_pages }}</h4>
+                    <p class="text-muted small">Pages</p>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <h4 class="text-warning fw-bold">{{ page_obj.paginator.per_page }}</h4>
+                    <p class="text-muted small">Per Page</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .table-hover tbody tr {
+        cursor: pointer;
+    }
+    
+    .table-hover tbody tr:hover td {
+        background-color: #f0f7ff;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-gradient shadow-sm sticky-top">
+    <div class="container-fluid">
+        <!-- Brand/Logo -->
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="{% url 'home' %}">
+            <span class="navbar-brand-icon">
+                <i class="bi bi-file-earmark-spreadsheet"></i>
+            </span>
+            <span class="ms-2">CSV Manager</span>
+        </a>
+
+        <!-- Toggler Button for Mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Items -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <!-- Upload CSV Link -->
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold" href="{% url 'upload_csv' %}">
+                        <i class="bi bi-cloud-upload"></i> Upload CSV
+                    </a>
+                </li>
+
+                <!-- View CSVs Link -->
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold" href="{% url 'csv_list' %}">
+                        <i class="bi bi-table"></i> View Data
+                    </a>
+                </li>
+
+                <!-- Info Dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle fw-semibold" href="#" id="infoDropdown" 
+                       role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-info-circle"></i> Info
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="infoDropdown">
+                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#aboutModal">
+                            <i class="bi bi-question-circle"></i> About</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#helpModal">
+                            <i class="bi bi-question-lg"></i> Help & Guide</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- About Modal -->
+<div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-gradient">
+                <h5 class="modal-title" id="aboutModalLabel">About CSV Manager</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Welcome to <strong>CSV Manager</strong> - A powerful and user-friendly CSV file upload and data management application.</p>
+                <p><strong>Features:</strong></p>
+                <ul>
+                    <li>Upload CSV files easily</li>
+                    <li>View and filter data</li>
+                    <li>Paginated data display</li>
+                    <li>Species-based filtering for Iris dataset</li>
+                </ul>
+                <p class="text-muted"><small>&copy; 2024 CSV Manager. All rights reserved.</small></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Help Modal -->
+<div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-gradient">
+                <h5 class="modal-title" id="helpModalLabel">Help & Guide</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h6><i class="bi bi-cloud-upload"></i> How to Upload CSV:</h6>
+                <ol>
+                    <li>Click on "Upload CSV" in the navbar</li>
+                    <li>Select a CSV file from your computer</li>
+                    <li>Click the "Upload" button</li>
+                    <li>Wait for confirmation message</li>
+                </ol>
+                <hr>
+                <h6><i class="bi bi-table"></i> How to View Data:</h6>
+                <ol>
+                    <li>Click on "View Data" in the navbar</li>
+                    <li>Browse through paginated data</li>
+                    <li>Use the filter dropdown to filter by species</li>
+                    <li>Navigate using pagination controls</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
